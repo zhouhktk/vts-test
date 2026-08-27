@@ -1,0 +1,4 @@
+node_modules/
+dist/
+test/fixtures/*.moc3
+test/fixtures/*.zip
