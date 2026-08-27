@@ -1,0 +1,46 @@
+src/app/store.test.ts
+  s_0f9779f95886b5::t_59e4b2391ed667 29-77
+src/app/store.ts
+  s_0f9779f95886b5::t_534030ed92bee8 64-79,86,92
+  s_0f9779f95886b5::t_e2deeffb268f1a 17-21
+  s_0f9779f95886b5::t_6fc6229a7edbbd 114-117
+  s_0f9779f95886b5::t_e268060fd7112f 105
+src/app/Viewport.tsx
+  s_0f9779f95886b5::t_ce8492dc69895c 151
+  s_0f9779f95886b5::t_e94f8f3533df40 113,116-117,120-125
+  s_0f9779f95886b5::t_f63e59362b0a37 98-99
+  s_0f9779f95886b5::t_2e955774278ec4 79
+  s_0f9779f95886b5::t_a162cb9def47a5 140
+src/App.tsx
+  s_0f9779f95886b5::t_3d4e394143056b 4
+  s_0f9779f95886b5::t_94ecdf77c61435 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "560864b7e76711516a49075efab0a8fb97b9aa98",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "external_session_id": "6a2be4f1fc55750435e8aa23",
+        "edit_kind": "file_edit",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a8fcd8ec607f0ad14c736db:afterEdit:4e0b6172",
+        "source_scene": "agent",
+        "tool_use_id": "6a8fcd8ec607f0ad14c736db",
+        "tool_type": "builtin",
+        "client_type": "ide",
+        "runtime_client": "trae-tob-git-ai",
+        "operation_id": "6a8fcd8ec607f0ad14c736db",
+        "session_id": "6a2be4f1fc55750435e8aa23"
+      }
+    }
+  }
+}
