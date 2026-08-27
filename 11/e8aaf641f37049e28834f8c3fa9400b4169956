@@ -1,0 +1,48 @@
+package.json
+  s_0f9779f95886b5::t_76a98eed054eb1 1-10,30-31
+  s_0f9779f95886b5::t_9cce44ad4e8314 11-19
+  s_0f9779f95886b5::t_2c0bc139d833e8 20-29
+src/core/appInfo.ts
+  s_0f9779f95886b5::t_601fde1ab5b3c3 1-2
+.gitignore
+  s_0f9779f95886b5::t_e645d2b70a3ad5 1-4
+vite.config.ts
+  s_0f9779f95886b5::t_3f8bb90a7c2101 1-7
+tsconfig.json
+  s_0f9779f95886b5::t_650b09bce92bd3 1-16
+src/main.tsx
+  s_0f9779f95886b5::t_cb1ee818a749b3 1-4
+src/App.tsx
+  s_0f9779f95886b5::t_7d8a5a25e3bc05 1-5
+src/core/appInfo.test.ts
+  s_0f9779f95886b5::t_edcb2052fe38a5 1-9
+index.html
+  s_0f9779f95886b5::t_375e8a3d0972b3 1-15
+package-lock.json
+  s_0f9779f95886b5::t_df6e792c7d7bfd 1-2368
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "11e8aaf641f37049e28834f8c3fa9400b4169956",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3__max"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "edit_kind": "bash",
+        "operation_id": "6a8fb07dc607f0ad14c72f63",
+        "tool_use_id": "6a8fb07dc607f0ad14c72f63",
+        "tool_name": "RunCommand",
+        "display_model_name": "GLM-5.3",
+        "external_session_id": "6a2be4f1fc55750435e8aa23"
+      }
+    }
+  }
+}
