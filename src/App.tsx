@@ -17,20 +17,23 @@ export function App() {
   const [selectedMeshId, setSelectedMeshId] = useState<string | null>(null);
 
   const onImportPsd = useCallback(async (file: File) => {
-    const nodes = await importPsd(file);
-    const pairs = nodes
-      .map((n): ImportedPair | null => {
-        const layer = nodeToImportedLayer(n);
-        return layer ? { node: n, layer } : null;
-      })
-      .filter((x): x is ImportedPair => x !== null);
-    const p = layersToProject(file.name.replace(/\.psd$/i, ''), pairs.map((x) => x.layer));
-    pairs.forEach(({ node, layer }) => {
-      const mesh = p.meshes.find((m) => m.name === layer.name)!;
-      if (node.canvas) setLayerTexture(mesh.id, node.canvas);
-    });
-    setProject(p);
-    setSelectedMeshId(p.meshes[0]?.id ?? null);
+    try {
+      const nodes = await importPsd(file);
+      const pairs = nodes
+        .map((n): ImportedPair | null => {
+          const layer = nodeToImportedLayer(n);
+          return layer ? { node: n, layer } : null;
+        })
+        .filter((x): x is ImportedPair => x !== null);
+      const p = layersToProject(file.name.replace(/\.psd$/i, ''), pairs.map((x) => x.layer));
+      pairs.forEach(({ node }, i) => {
+        setLayerTexture(p.meshes[i]!.id, node.canvas!);
+      });
+      setProject(p);
+      setSelectedMeshId(p.meshes[0]?.id ?? null);
+    } catch (e) {
+      console.error('PSD 导入失败:', e);
+    }
   }, []);
 
   const meshes: MeshRenderSpec[] = project.meshes

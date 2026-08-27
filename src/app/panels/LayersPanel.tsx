@@ -12,7 +12,7 @@ export function LayersPanel(props: {
       <input
         type="file"
         accept=".psd"
-        onChange={(e) => { const f = e.target.files?.[0]; if (f) props.onImportPsd(f); }}
+        onChange={(e) => { const f = e.target.files?.[0]; if (f) props.onImportPsd(f); e.target.value = ''; }}
       />
       <ul style={{ listStyle: 'none', padding: 0, marginTop: 8 }}>
         {meshes.map((m) => (

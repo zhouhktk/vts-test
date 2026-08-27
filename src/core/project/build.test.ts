@@ -21,4 +21,10 @@ describe('layersToProject', () => {
     expect(m.vertices.every((v) => v.x >= 10 && v.x <= 14 && v.y >= 20 && v.y <= 24)).toBe(true);
     expect(m.uvs.every((uv) => uv.x >= 0 && uv.x <= 1 && uv.y >= 0 && uv.y <= 1)).toBe(true);
   });
+  it('全透明图层仍生成 mesh（0 顶点 0 索引）', () => {
+    const p = layersToProject('t', [layer('空', 4, 4, 0)]);
+    expect(p.meshes).toHaveLength(1);
+    expect(p.meshes[0]!.vertices).toHaveLength(0);
+    expect(p.meshes[0]!.indices).toHaveLength(0);
+  });
 });
