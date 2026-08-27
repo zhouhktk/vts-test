@@ -1,0 +1,44 @@
+index.html
+  s_0f9779f95886b5::t_e6b5b7bc9df810 6-12,14
+src/main.tsx
+  s_0f9779f95886b5::t_0feb436342005a 3
+src/app/Viewport.tsx
+  s_0f9779f95886b5::t_1abfc2c1c93b96 165
+src/index.css
+  s_0f9779f95886b5::t_8bff86ebca54c3 1-528
+src/app/panels/ParametersPanel.tsx
+  s_0f9779f95886b5::t_bfae2129249984 22-63,65-68,70-94,96-97,100
+src/app/panels/LayersPanel.tsx
+  s_0f9779f95886b5::t_694ecc77e5b2ec 11-44
+src/App.tsx
+  s_0f9779f95886b5::t_5b38a443590f73 80-82,94-104,106-120,124,126-149,151-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "364b395eaa076e8713b087c996b4a1279e52f08b",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "client_type": "ide",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a9018b8c607f0ad14c74154:afterEdit:4e0b6172",
+        "source_scene": "agent",
+        "tool_use_id": "6a9018b8c607f0ad14c74154",
+        "tool_type": "builtin",
+        "external_session_id": "6a2be4f1fc55750435e8aa23",
+        "runtime_client": "trae-tob-git-ai",
+        "operation_id": "6a9018b8c607f0ad14c74154",
+        "edit_kind": "file_edit",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "session_id": "6a2be4f1fc55750435e8aa23"
+      }
+    }
+  }
+}
