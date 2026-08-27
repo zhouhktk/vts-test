@@ -461,7 +461,9 @@ export function writeMoc3(doc: Moc3Doc): Uint8Array {
   putU32s(w, OFF_ART_MESHES + MESH_PARENT_DEFORMER_OFF, repeat(meshes.length, -1));
   putU32s(w, OFF_ART_MESHES + MESH_TEXTURE_NUMS_OFF, meshTextures);
   putPtr(w, OFF_ART_MESHES + MESH_FLAGS_OFF);
-  for (let i = 0; i < meshes.length; i++) w.u8(0); // flags：普通混合模式
+  // bit0=加算混合 bit1=乘算混合 bit2=双面渲染。实证（probe-winding.ts）Hiyori 全部网格 flags=4：
+  // 双面渲染规避 y 翻转后绕向判定差异导致的背面剔除（VTS 默认开启背面剔除）。
+  for (let i = 0; i < meshes.length; i++) w.u8(4);
   putU32s(w, OFF_ART_MESHES + MESH_VERTEX_COUNTS_OFF, meshVertexCounts);
   putU32s(w, OFF_ART_MESHES + MESH_UV_SOURCES_STARTS_OFF, meshUvStarts);
   putU32s(w, OFF_ART_MESHES + MESH_VERTEX_INDEX_SOURCES_STARTS_OFF, meshViStarts);
