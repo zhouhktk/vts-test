@@ -1,0 +1,36 @@
+src/core/project/build.test.ts
+  s_0f9779f95886b5::t_40b25c21222b1b 24-29
+src/App.tsx
+  s_0f9779f95886b5::t_aeece89f26c34e 20-36
+src/app/panels/LayersPanel.tsx
+  s_0f9779f95886b5::t_ab9af5ee9124e8 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "ba508deb771a6a5ac81a633bac81f2396724f1ce",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "edit_kind": "file_edit",
+        "source_scene": "agent",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a8fc66cc607f0ad14c734de:afterEdit:dd78c86a",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "client_type": "ide",
+        "external_session_id": "6a2be4f1fc55750435e8aa23",
+        "tool_use_id": "6a8fc66cc607f0ad14c734de",
+        "runtime_client": "trae-tob-git-ai",
+        "operation_id": "6a8fc66cc607f0ad14c734de",
+        "tool_type": "builtin"
+      }
+    }
+  }
+}
