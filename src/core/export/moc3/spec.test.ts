@@ -77,6 +77,19 @@ import {
   COUNT_GLUES,
   COUNT_GLUE_INFOS,
   COUNT_GLUE_KEYFORMS,
+  PART_IDS_OFF,
+  PART_PARENT_PART_OFF,
+  PARAM_IDS_OFF,
+  PARAM_BINDING_SOURCES_STARTS_OFF,
+  PARAM_BINDING_SOURCES_COUNTS_OFF,
+  MESH_IDS_OFF,
+  MESH_VERTEX_COUNTS_OFF,
+  MESH_VERTEX_INDEX_SOURCES_STARTS_OFF,
+  MESH_VERTEX_INDEX_SOURCES_COUNTS_OFF,
+  AMK_OPACITIES_OFF,
+  AMK_POSITION_SOURCES_STARTS_OFF,
+  KB_PBI_SOURCES_STARTS_OFF,
+  PB_KEYS_SOURCES_COUNTS_OFF,
 } from './spec';
 import { readHeader, readSectionTable, readCountInfo, readCanvasInfo } from './reader';
 
@@ -130,6 +143,32 @@ describe('moc3 spec 常量（与 moc3-rs src/data.rs 对齐）', () => {
     expect(COUNT_GLUE_INFOS).toBe(21);
     expect(COUNT_GLUE_KEYFORMS).toBe(22);
     expect(COUNT_NAMES).toHaveLength(COUNT_FIELDS_V402);
+    // 对齐抽查：COUNT_NAMES 与 COUNT_* 索引一一对应
+    expect(COUNT_NAMES[COUNT_PARAMETERS]).toBe('parameters');
+    expect(COUNT_NAMES[COUNT_ART_MESH_KEYFORMS]).toBe('art_mesh_keyforms');
+    expect(COUNT_NAMES[COUNT_KEYS]).toBe('keys');
+  });
+
+  it('各节字段内偏移（相对节基址槽的槽位位移）', () => {
+    // Parts（基址 OFF_PARTS=72）
+    expect(PART_IDS_OFF).toBe(4);
+    expect(PART_PARENT_PART_OFF).toBe(28);
+    // Parameters（基址 OFF_PARAMETERS=260）
+    expect(PARAM_IDS_OFF).toBe(4);
+    expect(PARAM_BINDING_SOURCES_STARTS_OFF).toBe(28);
+    expect(PARAM_BINDING_SOURCES_COUNTS_OFF).toBe(32);
+    // ArtMeshes（基址 OFF_ART_MESHES=180；+0..+12 为运行时内联区，字段自 +16 起）
+    expect(MESH_IDS_OFF).toBe(16);
+    expect(MESH_VERTEX_COUNTS_OFF).toBe(56);
+    expect(MESH_VERTEX_INDEX_SOURCES_STARTS_OFF).toBe(64);
+    expect(MESH_VERTEX_INDEX_SOURCES_COUNTS_OFF).toBe(68);
+    // ArtMeshKeyforms（基址 OFF_ART_MESH_KEYFORMS=336）
+    expect(AMK_OPACITIES_OFF).toBe(0);
+    expect(AMK_POSITION_SOURCES_STARTS_OFF).toBe(8);
+    // KeyformBindings（基址 OFF_KEYFORM_BINDINGS=356）
+    expect(KB_PBI_SOURCES_STARTS_OFF).toBe(0);
+    // ParameterBindings（基址 OFF_PARAMETER_BINDINGS=364）
+    expect(PB_KEYS_SOURCES_COUNTS_OFF).toBe(4);
   });
 
   it('指针表槽位偏移（0x40 起的字段指针表）', () => {
@@ -207,7 +246,7 @@ describe('readHeader（合成 buffer）', () => {
   });
 
   it('buffer 过小抛错', () => {
-    expect(() => readHeader(new Uint8Array(4))).toThrow();
+    expect(() => readHeader(new Uint8Array(4))).toThrow(/不足/);
   });
 });
 
@@ -234,6 +273,13 @@ describe('readCountInfo / readSectionTable（合成 buffer）', () => {
     expect(t[0]).toBe(0x12345678);
     expect(t[1]).toBe(0x0A0B0C0D);
     expect(t[2]).toBe(0);
+  });
+
+  it('指针表区不足时抛错（三个读表函数共享防护）', () => {
+    const small = new Uint8Array(RUNTIME_DATA_START - 1);
+    expect(() => readSectionTable(small)).toThrow(/不足/);
+    expect(() => readCountInfo(small, 3)).toThrow(/不足/);
+    expect(() => readCanvasInfo(small)).toThrow(/不足/);
   });
 });
 

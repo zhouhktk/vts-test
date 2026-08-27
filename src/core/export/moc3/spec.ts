@@ -154,3 +154,59 @@ export interface CanvasInfo {
   height: number;
   flags: number;
 }
+
+// ----- 各节字段内偏移（相对节基址槽的槽位位移；字段槽字节偏移 = 节基址 + 字段偏移，
+// 槽值为 u32 指针，指向 CountInfo 对应计数长度的平行数组）-----
+// 实证依据：MahouTechnologies/moc3-rs src/data.rs 的 acc! 宏展开 + Hiyori fixture
+// 逐字段验证（各节数组指针均落在 64 字节对齐边界）。
+
+// Parts（基址 OFF_PARTS；+0 槽为运行时内联占位，字段自 +4 起）
+export const PART_IDS_OFF = 4;
+export const PART_KF_BINDING_SOURCES_OFF = 8;
+export const PART_KF_SOURCES_STARTS_OFF = 12;
+export const PART_KF_SOURCES_COUNTS_OFF = 16;
+export const PART_IS_VISIBLE_OFF = 20;
+export const PART_IS_ENABLED_OFF = 24;
+export const PART_PARENT_PART_OFF = 28;
+
+// Parameters（基址 OFF_PARAMETERS；+0 为内联占位）
+export const PARAM_IDS_OFF = 4;
+export const PARAM_MAX_VALUES_OFF = 8;
+export const PARAM_MIN_VALUES_OFF = 12;
+export const PARAM_DEFAULT_VALUES_OFF = 16;
+export const PARAM_IS_REPEAT_OFF = 20;
+export const PARAM_DECIMAL_PLACES_OFF = 24;
+export const PARAM_BINDING_SOURCES_STARTS_OFF = 28;
+export const PARAM_BINDING_SOURCES_COUNTS_OFF = 32;
+
+// ArtMeshes（基址 OFF_ART_MESHES；+0..+12 为运行时内联占位，字段自 +16 起）
+export const MESH_IDS_OFF = 16;
+export const MESH_KF_BINDING_SOURCES_OFF = 20;
+export const MESH_KF_SOURCES_STARTS_OFF = 24;
+export const MESH_KF_SOURCES_COUNTS_OFF = 28;
+export const MESH_IS_VISIBLE_OFF = 32;
+export const MESH_IS_ENABLED_OFF = 36;
+export const MESH_PARENT_PART_OFF = 40;
+export const MESH_PARENT_DEFORMER_OFF = 44;
+export const MESH_TEXTURE_NUMS_OFF = 48;
+export const MESH_FLAGS_OFF = 52;
+export const MESH_VERTEX_COUNTS_OFF = 56;
+export const MESH_UV_SOURCES_STARTS_OFF = 60;
+export const MESH_VERTEX_INDEX_SOURCES_STARTS_OFF = 64;
+export const MESH_VERTEX_INDEX_SOURCES_COUNTS_OFF = 68;
+export const MESH_MASK_SOURCES_STARTS_OFF = 72;
+export const MESH_MASK_SOURCES_COUNTS_OFF = 76;
+
+// ArtMeshKeyforms（基址 OFF_ART_MESH_KEYFORMS，无内联占位，字段自 +0 起）
+export const AMK_OPACITIES_OFF = 0;
+export const AMK_DRAW_ORDERS_OFF = 4;
+/** 以 f32 为单位（除以 2 得 keyform_positions 的 Vec2 索引）。 */
+export const AMK_POSITION_SOURCES_STARTS_OFF = 8;
+
+// KeyformBindings（基址 OFF_KEYFORM_BINDINGS）
+export const KB_PBI_SOURCES_STARTS_OFF = 0;
+export const KB_PBI_SOURCES_COUNTS_OFF = 4;
+
+// ParameterBindings（基址 OFF_PARAMETER_BINDINGS）
+export const PB_KEYS_SOURCES_STARTS_OFF = 0;
+export const PB_KEYS_SOURCES_COUNTS_OFF = 4;
