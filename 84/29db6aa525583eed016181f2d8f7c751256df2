@@ -1,0 +1,32 @@
+tsconfig.json
+  s_0f9779f95886b5::t_f75eaf1fb5d0ef 12
+package.json
+  s_0f9779f95886b5::t_7ba84e574be010 23
+package-lock.json
+  s_0f9779f95886b5::t_4052226f4dcc4c 19,812-821,2164-2170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "8429db6aa525583eed016181f2d8f7c751256df2",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3__max"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "tool_name": "RunCommand",
+        "tool_use_id": "6a8fb44fc607f0ad14c73017",
+        "operation_id": "6a8fb44fc607f0ad14c73017",
+        "display_model_name": "GLM-5.3",
+        "edit_kind": "bash",
+        "external_session_id": "6a2be4f1fc55750435e8aa23"
+      }
+    }
+  }
+}
