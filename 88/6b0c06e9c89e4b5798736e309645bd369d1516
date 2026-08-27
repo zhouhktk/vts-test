@@ -1,0 +1,41 @@
+docs/superpowers/plans/2026-08-27-live2d-editor-m0-m3.md
+  s_0f9779f95886b5::t_545cf8878d086e 1565,1567-1591,1593,1596,1598-1599,1602-1606,1609-1610,1612-1619,1622
+  s_0f9779f95886b5::t_e07aa288181c93 680
+  s_0f9779f95886b5::t_e70076a0d41dae 657
+  s_0f9779f95886b5::t_88d360b8ab2ea8 829
+  s_0f9779f95886b5::t_081886dd347cca 459
+  s_0f9779f95886b5::t_3fcef7da8f7cb5 2214
+  s_0f9779f95886b5::t_bafa2ef5d9909e 1629
+  s_0f9779f95886b5::t_61ccfddaa82b63 1-458,460-656,658-679,681-828,830-1564,1566,1592,1594-1595,1597,1600-1601,1607-1608,1611,1620-1621,1623-1628,1630-2213,2215-2947,2956-3034
+  s_0f9779f95886b5::t_941d9a252b595e 3035
+  s_0f9779f95886b5::t_51ada24de9f7ba 2948-2955
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "886b0c06e9c89e4b5798736e309645bd369d1516",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "tool_use_id": "6a8faf24c607f0ad14c72f17",
+        "edit_kind": "file_edit",
+        "tool_type": "builtin",
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "client_type": "ide",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a8faf24c607f0ad14c72f17:afterEdit:c2f628f8",
+        "runtime_client": "trae-tob-git-ai",
+        "external_session_id": "6a2be4f1fc55750435e8aa23",
+        "source_scene": "agent",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "operation_id": "6a8faf24c607f0ad14c72f17"
+      }
+    }
+  }
+}
