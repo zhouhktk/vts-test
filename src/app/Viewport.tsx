@@ -162,5 +162,5 @@ export function Viewport({ meshes, onVertexDrag }: ViewportProps) {
     renderMeshes(meshes);
   }, [meshes]);
 
-  return <div ref={hostRef} style={{ position: 'absolute', inset: 0, touchAction: 'none' }} />;
+  return <div ref={hostRef} className="viewport-host" />;
 }

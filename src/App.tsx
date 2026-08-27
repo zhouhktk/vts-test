@@ -77,6 +77,9 @@ export function App() {
       });
   })();
 
+  const vertexCount = project.meshes.reduce((n, m) => n + m.vertices.length, 0);
+  const selectedMesh = project.meshes.find((m) => m.id === selectedMeshId) ?? null;
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey)) return;
@@ -88,29 +91,74 @@ export function App() {
   }, []);
 
   return (
-    <div style={{ display: 'flex', height: '100%' }}>
-      <LayersPanel
-        project={project}
-        selectedMeshId={selectedMeshId}
-        onSelect={(id) => editorStore.getState().selectMesh(id)}
-        onImportPsd={onImportPsd}
-      />
-      <div style={{ flex: 1, position: 'relative' }}>
-        <Viewport meshes={meshes} onVertexDrag={dragHandlers} />
+    <div className="app">
+      <header className="app-header">
+        <div className="wordmark">
+          <span className="wordmark-mark" />
+          <span className="wordmark-text">L<em>2</em>D STUDIO</span>
+        </div>
+        <div className={`project-chip${project.meshes.length > 0 ? ' has-content' : ''}`}>
+          <span className="dot" />
+          <span>{project.name || '未命名模型'}</span>
+        </div>
+        <div className="header-spacer" />
         <button
+          className="btn btn-icon"
+          title="撤销 (Ctrl+Z)"
+          onClick={() => editorStore.getState().undo()}
+        >
+          ↶
+        </button>
+        <button
+          className="btn btn-icon"
+          title="重做 (Ctrl+Shift+Z)"
+          onClick={() => editorStore.getState().redo()}
+        >
+          ↷
+        </button>
+        <button
+          className="btn btn-primary"
           onClick={onExport}
           disabled={exporting || project.meshes.length === 0}
-          style={{ position: 'absolute', top: 8, left: 8, padding: '4px 12px' }}
         >
-          {exporting ? '导出中…' : '导出模型 (zip)'}
+          {exporting ? '导出中…' : '↓ 导出模型'}
         </button>
+      </header>
+
+      <div className="app-main">
+        <LayersPanel
+          project={project}
+          selectedMeshId={selectedMeshId}
+          onSelect={(id) => editorStore.getState().selectMesh(id)}
+          onImportPsd={onImportPsd}
+        />
+        <div style={{ flex: 1, position: 'relative', minWidth: 0 }}>
+          <Viewport meshes={meshes} onVertexDrag={dragHandlers} />
+          {project.meshes.length === 0 && (
+            <div className="viewport-empty">
+              <span className="big">导入 PSD 开始创作</span>
+              <span className="sub">从左侧面板选择 .psd 文件</span>
+            </div>
+          )}
+        </div>
+        <ParametersPanel
+          project={project}
+          paramValues={paramValues}
+          onValueChange={(id, v) => editorStore.getState().setParamValue(id, v)}
+          onAddParameter={(param) => editorStore.getState().addParameterAction(param)}
+        />
       </div>
-      <ParametersPanel
-        project={project}
-        paramValues={paramValues}
-        onValueChange={(id, v) => editorStore.getState().setParamValue(id, v)}
-        onAddParameter={(param) => editorStore.getState().addParameterAction(param)}
-      />
+
+      <footer className="status-bar">
+        <span className="status-item">网格 <b>{project.meshes.length}</b></span>
+        <span className="status-item">顶点 <b>{vertexCount}</b></span>
+        <span className="status-item">参数 <b>{project.parameters.length}</b></span>
+        {selectedMesh && <span className="status-item">选中 <b>{selectedMesh.name}</b></span>}
+        <span className="spacer" />
+        <span className="status-item">
+          <kbd>Space</kbd> 平移 · <kbd>滚轮</kbd> 缩放 · <kbd>Ctrl+Z</kbd> 撤销
+        </span>
+      </footer>
     </div>
   );
 }

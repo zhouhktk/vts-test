@@ -8,26 +8,39 @@ export function LayersPanel(props: {
 }) {
   const meshes = [...props.project.meshes].sort((a, b) => b.renderOrder - a.renderOrder); // 顶→底显示
   return (
-    <div style={{ padding: 8, width: 240, overflowY: 'auto', height: '100%', boxSizing: 'border-box' }}>
-      <input
-        type="file"
-        accept=".psd"
-        onChange={(e) => { const f = e.target.files?.[0]; if (f) props.onImportPsd(f); e.target.value = ''; }}
-      />
-      <ul style={{ listStyle: 'none', padding: 0, marginTop: 8 }}>
-        {meshes.map((m) => (
-          <li
-            key={m.id}
-            onClick={() => props.onSelect(m.id)}
-            style={{
-              padding: '4px 8px', cursor: 'pointer', borderRadius: 4,
-              background: m.id === props.selectedMeshId ? '#2a4a6a' : 'transparent',
-            }}
-          >
-            {m.name}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <aside className="panel panel-left">
+      <div className="panel-header">
+        <div className="panel-title"><b>图层</b>LAYERS</div>
+        <span className="panel-count">{meshes.length}</span>
+      </div>
+      <div className="panel-body">
+        <label className="import-zone">
+          <input
+            type="file"
+            accept=".psd"
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) props.onImportPsd(f); e.target.value = ''; }}
+          />
+          <span className="import-icon">▣</span>
+          <span>导入 PSD</span>
+          <span className="import-hint">图层将自动生成网格</span>
+        </label>
+        {meshes.length === 0 ? (
+          <div className="empty-state">还没有图层<br />导入 PSD 开始编辑</div>
+        ) : (
+          <ul className="layer-list">
+            {meshes.map((m, i) => (
+              <li
+                key={m.id}
+                className={`layer-item${m.id === props.selectedMeshId ? ' selected' : ''}`}
+                onClick={() => props.onSelect(m.id)}
+              >
+                <span className="layer-order">{String(i + 1).padStart(2, '0')}</span>
+                <span className="layer-name">{m.name}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </aside>
   );
 }
