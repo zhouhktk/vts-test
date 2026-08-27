@@ -1,0 +1,39 @@
+src/app/camera.ts
+  s_0f9779f95886b5::t_b8751b57118312 1-25
+src/App.tsx
+  s_0f9779f95886b5::t_9ef5ccc637e578 1-2,5-18
+src/app/camera.test.ts
+  s_0f9779f95886b5::t_1dcdb956520c7c 1-12,15-17,19-21
+  s_0f9779f95886b5::t_cf33357589e647 13-14,18
+src/app/Viewport.tsx
+  s_0f9779f95886b5::t_5496bf9d31df6b 1-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "fef9642a41252cec2b9208fd86d5f145bf54807d",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "edit_kind": "file_edit",
+        "source_scene": "agent",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "tool_use_id": "6a8fb7b9c607f0ad14c730ff",
+        "client_type": "ide",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a8fb7b9c607f0ad14c730ff:afterEdit:dd78c86a",
+        "external_session_id": "6a2be4f1fc55750435e8aa23",
+        "tool_type": "builtin",
+        "operation_id": "6a8fb7b9c607f0ad14c730ff",
+        "runtime_client": "trae-tob-git-ai"
+      }
+    }
+  }
+}
