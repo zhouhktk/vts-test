@@ -4,6 +4,8 @@ import type { Vec2 } from '../../types';
 export interface Moc3Doc {
   /** 版本字节原始值（1-4，对应 3.00/3.03/4.00/4.02，见 spec.MOC3_VERSIONS）。 */
   version: number;
+  /** 画布元信息。取舍：flags（原始 u8 标志位）不建模——Hiyori 实测 flags=0，且 M3
+   * 语义层无消费者；roundtrip 时 writer 固定写 0。 */
   canvas: { pixelsPerUnit: number; xOrigin: number; yOrigin: number; width: number; height: number };
   parameters: Moc3Parameter[];
   parts: Moc3Part[];

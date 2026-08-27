@@ -255,10 +255,16 @@ export function readMoc3(buf: Uint8Array): Moc3Doc {
       const values: number[] = [];
       let rest = j;
       for (const b of bindings) {
-        const k = b.keyCount > 0 ? rest % b.keyCount : 0;
-        rest = Math.floor(rest / b.keyCount);
         parameterIndexes.push(b.param);
-        values.push(dv.getFloat32(keysBase + (b.keyStart + k) * 4, true));
+        // keyCount=0（空 keys 区间）按 1 个固定位处理（k=0、不推进混合进制）。
+        // 实证 Hiyori 无此形态（每绑定至少 1 key），仅为防 NaN 传播的防御分支。
+        if (b.keyCount > 0) {
+          const k = rest % b.keyCount;
+          rest = Math.floor(rest / b.keyCount);
+          values.push(dv.getFloat32(keysBase + (b.keyStart + k) * 4, true));
+        } else {
+          values.push(dv.getFloat32(keysBase + b.keyStart * 4, true));
+        }
       }
       const kf = kfStart + j;
       const posStart = dv.getUint32(amkPosStarts + kf * 4, true) / 2;

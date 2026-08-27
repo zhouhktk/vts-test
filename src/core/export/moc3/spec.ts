@@ -191,6 +191,7 @@ export const MESH_PARENT_DEFORMER_OFF = 44;
 export const MESH_TEXTURE_NUMS_OFF = 48;
 export const MESH_FLAGS_OFF = 52;
 export const MESH_VERTEX_COUNTS_OFF = 56;
+/** 以 f32 为单位（除以 2 得 UV 的 Vec2 索引）。 */
 export const MESH_UV_SOURCES_STARTS_OFF = 60;
 export const MESH_VERTEX_INDEX_SOURCES_STARTS_OFF = 64;
 export const MESH_VERTEX_INDEX_SOURCES_COUNTS_OFF = 68;
