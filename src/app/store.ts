@@ -14,6 +14,11 @@ export interface DragState {
   world: Vec2;      // 当前世界坐标
 }
 
+/** 拖拽提交位置 = 起点 + 世界位移（store 提交与 App 实时 overlay 共用）。 */
+export function dragFinalPos(drag: DragState): Vec2 {
+  return { x: drag.origin.x + drag.world.x - drag.startWorld.x, y: drag.origin.y + drag.world.y - drag.startWorld.y };
+}
+
 export interface EditorState {
   project: Project;
   paramValues: Record<string, number>;
@@ -56,35 +61,35 @@ export const editorStore = createStore<EditorState>((set, get) => ({
   endDrag: () => {
     const { drag, project, paramValues } = get();
     if (!drag) return;
-    const finalPos = {
-      x: drag.origin.x + drag.world.x - drag.startWorld.x,
-      y: drag.origin.y + drag.world.y - drag.startWorld.y,
-    };
-    let after: Project;
-    if (allAtDefault(project, paramValues)) {
-      // 无参数/全默认：编辑基准形态
-      after = moveVertex(project, drag.meshId, drag.vi, {
-        x: finalPos.x - drag.origin.x, y: finalPos.y - drag.origin.y,
-      });
-    } else {
-      // 存在非默认参数：把当前形态记录为该参数当前值的关键形（M2 规则）
-      after = commitAsKeyform(project, paramValues, drag.meshId, drag.vi, finalPos);
+    const finalPos = dragFinalPos(drag);
+    const delta = { x: finalPos.x - drag.origin.x, y: finalPos.y - drag.origin.y };
+    if (delta.x === 0 && delta.y === 0) { set({ drag: null }); return; } // 点击无位移：不入历史
+    try {
+      let after: Project;
+      if (allAtDefault(project, paramValues)) {
+        // 无参数/全默认：编辑基准形态
+        after = moveVertex(project, drag.meshId, drag.vi, delta);
+      } else {
+        // 存在非默认参数：把当前形态记录为该参数当前值的关键形（M2 规则）
+        after = commitAsKeyform(project, paramValues, drag.meshId, drag.vi, finalPos);
+      }
+      get().history.push({ label: '移动顶点', before: project, after });
+      set({ project: after });
+    } finally {
+      set({ drag: null }); // 异常路径也必须清拖拽态
     }
-    const before = project;
-    get().history.push({ label: '移动顶点', before, after });
-    set({ project: after, drag: null });
   },
 
   undo: () => {
     const e = get().history.undo();
     if (!e) return false;
-    set({ project: e.before });
+    set({ project: e.before, drag: null });
     return true;
   },
   redo: () => {
     const e = get().history.redo();
     if (!e) return false;
-    set({ project: e.after });
+    set({ project: e.after, drag: null });
     return true;
   },
 }));
@@ -97,7 +102,7 @@ function commitAsKeyform(
   vi: number,
   finalPos: Vec2,
 ): Project {
-  const driven = project.parameters.filter((p) => paramValues[p.id] !== p.default);
+  const driven = project.parameters.filter((p) => (paramValues[p.id] ?? p.default) !== p.default);
   if (driven.length !== 1) {
     throw new Error('M2 约束：同时只允许一个非默认参数（多参数组合属 M4+）');
   }
@@ -106,13 +111,10 @@ function commitAsKeyform(
   const existing = project.keyforms.find(
     (k) => k.meshId === meshId && k.parameterId === param.id && k.value === paramValues[param.id]!,
   );
-  const offsets = existing
-    ? existing.vertexOffsets.map((o, i) => (i === vi ? {
-        x: finalPos.x - mesh.vertices[vi]!.x, y: finalPos.y - mesh.vertices[vi]!.y,
-      } : o))
-    : mesh.vertices.map((_, i) => (i === vi ? {
-        x: finalPos.x - mesh.vertices[i]!.x, y: finalPos.y - mesh.vertices[i]!.y,
-      } : { x: 0, y: 0 }));
+  const base = mesh.vertices.map((_, i) => existing?.vertexOffsets[i] ?? { x: 0, y: 0 });
+  const offsets = base.map((o, i) => (i === vi ? {
+    x: finalPos.x - mesh.vertices[vi]!.x, y: finalPos.y - mesh.vertices[vi]!.y,
+  } : o));
   return upsertKeyform(project, meshId, param.id, paramValues[param.id]!, offsets, 1);
 }
 

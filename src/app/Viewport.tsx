@@ -76,6 +76,7 @@ export function Viewport({ meshes, onVertexDrag }: ViewportProps) {
     let panning = false;
     let last = { x: 0, y: 0 };
     let dragActive = false;
+    let dragPointerId = -1;
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -94,6 +95,8 @@ export function Viewport({ meshes, onVertexDrag }: ViewportProps) {
         const hit = nearestVertex(spec.mesh, spec.vertices, world, hitDist);
         if (hit) {
           dragActive = true;
+          dragPointerId = e.pointerId;
+          app.canvas.setPointerCapture(e.pointerId); // 捕获：后续事件重定向至 canvas，offsetX/Y 保持画布相对
           dragRef.current.begin(spec.mesh.id, hit.index, spec.vertices[hit.index]!, world);
           return;
         }
@@ -107,11 +110,19 @@ export function Viewport({ meshes, onVertexDrag }: ViewportProps) {
     };
     const onPointerUp = () => { panning = false; };
     const onDragMove = (e: PointerEvent) => {
+      if (e.pointerId !== dragPointerId) return;
       if (dragActive && dragRef.current) dragRef.current.move(s.camera.screenToWorld(e.offsetX, e.offsetY));
     };
-    const onDragUp = () => {
+    const onDragUp = (e: PointerEvent) => {
+      if (e.pointerId !== dragPointerId) return;
       if (dragActive && dragRef.current) dragRef.current.end();
       dragActive = false;
+      dragPointerId = -1;
+    };
+    const onDragCancel = () => {
+      if (dragActive && dragRef.current) dragRef.current.end();
+      dragActive = false;
+      dragPointerId = -1;
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.code !== 'Space') return;
@@ -126,6 +137,7 @@ export function Viewport({ meshes, onVertexDrag }: ViewportProps) {
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointermove', onDragMove);
     window.addEventListener('pointerup', onDragUp);
+    window.addEventListener('pointercancel', onDragCancel);
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKey);
     return () => {
@@ -136,6 +148,7 @@ export function Viewport({ meshes, onVertexDrag }: ViewportProps) {
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointermove', onDragMove);
       window.removeEventListener('pointerup', onDragUp);
+      window.removeEventListener('pointercancel', onDragCancel);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup', onKey);
       if (s.app) app.destroy(true, { children: true }); // init 未完成时由 .then 的 disposed 分支销毁

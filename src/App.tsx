@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import { Viewport, type MeshRenderSpec } from './app/Viewport';
 import { LayersPanel } from './app/panels/LayersPanel';
-import { editorStore, useEditor } from './app/store';
+import { editorStore, useEditor, dragFinalPos } from './app/store';
 import { setLayerTexture } from './app/textures';
 import { importPsd } from './core/psd/parse';
 import { layersToProject, nodeToImportedLayer, type ImportedLayer } from './core/project/build';
@@ -41,10 +41,7 @@ export function App() {
     .map((m) => {
       let vertices = m.vertices;
       if (drag?.meshId === m.id) {
-        vertices = vertices.map((v, i) => (i === drag.vi ? {
-          x: drag.origin.x + drag.world.x - drag.startWorld.x,
-          y: drag.origin.y + drag.world.y - drag.startWorld.y,
-        } : v));
+        vertices = vertices.map((v, i) => (i === drag.vi ? dragFinalPos(drag) : v));
       }
       return { mesh: m, vertices, opacity: m.opacity, showWireframe: m.id === selectedMeshId };
     });
