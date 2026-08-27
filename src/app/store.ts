@@ -4,6 +4,7 @@ import { HistoryStack } from '../core/history';
 import { moveVertex } from '../core/mesh/meshOps';
 import { evaluateProject, allAtDefault } from '../core/engine/evaluate';
 import { upsertKeyform } from '../core/keyforms/keyformOps';
+import { addParameter } from '../core/params/paramOps';
 import { emptyProject, type Project, type Vec2 } from '../core/types';
 
 export interface DragState {
@@ -26,6 +27,7 @@ export interface EditorState {
   drag: DragState | null;
   history: HistoryStack;
   importProject(p: Project): void;
+  addParameterAction(param: { id: string; name: string; min: number; max: number; default: number }): void;
   setParamValue(id: string, v: number): void;
   selectMesh(id: string | null): void;
   beginDrag(meshId: string, vi: number, origin: Vec2, startWorld: Vec2): void;
@@ -50,6 +52,11 @@ export const editorStore = createStore<EditorState>((set, get) => ({
     drag: null,
     history: new HistoryStack(),
   }),
+
+  addParameterAction: (param) => set((s) => ({
+    project: addParameter(s.project, param),
+    paramValues: { ...s.paramValues, [param.id]: param.default },
+  })),
 
   setParamValue: (id, v) => set((s) => ({ paramValues: { ...s.paramValues, [id]: v } })),
   selectMesh: (id) => set({ selectedMeshId: id }),

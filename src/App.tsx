@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import { Viewport, type MeshRenderSpec } from './app/Viewport';
 import { LayersPanel } from './app/panels/LayersPanel';
+import { ParametersPanel } from './app/panels/ParametersPanel';
 import { editorStore, useEditor, dragFinalPos } from './app/store';
 import { setLayerTexture } from './app/textures';
 import { importPsd } from './core/psd/parse';
@@ -56,8 +57,6 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  void paramValues; // T9/T11 参数面板与求值接入时使用，保持订阅
-
   return (
     <div style={{ display: 'flex', height: '100%' }}>
       <LayersPanel
@@ -69,6 +68,12 @@ export function App() {
       <div style={{ flex: 1, position: 'relative' }}>
         <Viewport meshes={meshes} onVertexDrag={dragHandlers} />
       </div>
+      <ParametersPanel
+        project={project}
+        paramValues={paramValues}
+        onValueChange={(id, v) => editorStore.getState().setParamValue(id, v)}
+        onAddParameter={(param) => editorStore.getState().addParameterAction(param)}
+      />
     </div>
   );
 }
