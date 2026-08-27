@@ -6,6 +6,7 @@ import { editorStore, useEditor, dragFinalPos } from './app/store';
 import { setLayerTexture } from './app/textures';
 import { importPsd } from './core/psd/parse';
 import { layersToProject, nodeToImportedLayer, type ImportedLayer } from './core/project/build';
+import { evaluateProject } from './core/engine/evaluate';
 
 export function App() {
   const project = useEditor((s) => s.project);
@@ -36,16 +37,22 @@ export function App() {
     end: () => editorStore.getState().endDrag(),
   };
 
-  const meshes: MeshRenderSpec[] = project.meshes
-    .slice()
-    .sort((a, b) => a.renderOrder - b.renderOrder)
-    .map((m) => {
-      let vertices = m.vertices;
-      if (drag?.meshId === m.id) {
-        vertices = vertices.map((v, i) => (i === drag.vi ? dragFinalPos(drag) : v));
-      }
-      return { mesh: m, vertices, opacity: m.opacity, showWireframe: m.id === selectedMeshId };
-    });
+  const meshes: MeshRenderSpec[] = (() => {
+    const evaluated = evaluateProject(project, paramValues); // 参数→形态
+    const byId = new Map(evaluated.map((e) => [e.meshId, e]));
+    return project.meshes
+      .slice()
+      .sort((a, b) => a.renderOrder - b.renderOrder)
+      .map((m) => {
+        const ev = byId.get(m.id)!;
+        let vertices = ev.vertices;
+        if (drag?.meshId === m.id) { // 拖拽预览覆盖
+          const pos = dragFinalPos(drag);
+          vertices = vertices.map((v, i) => (i === drag.vi ? pos : v));
+        }
+        return { mesh: m, vertices, opacity: ev.opacity, showWireframe: m.id === selectedMeshId };
+      });
+  })();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

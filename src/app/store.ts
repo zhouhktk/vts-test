@@ -2,7 +2,7 @@ import { createStore } from 'zustand/vanilla';
 import { useStore } from 'zustand';
 import { HistoryStack } from '../core/history';
 import { moveVertex } from '../core/mesh/meshOps';
-import { evaluateProject, allAtDefault } from '../core/engine/evaluate';
+import { allAtDefault } from '../core/engine/evaluate';
 import { upsertKeyform } from '../core/keyforms/keyformOps';
 import { addParameter } from '../core/params/paramOps';
 import { emptyProject, type Parameter, type Project, type Vec2 } from '../core/types';
@@ -133,6 +133,3 @@ function commitAsKeyform(
 export function useEditor<T>(selector: (s: EditorState) => T): T {
   return useStore(editorStore, selector);
 }
-
-// 消除未用告警（T10 前引用占位）
-void evaluateProject;
