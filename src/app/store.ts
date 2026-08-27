@@ -5,7 +5,7 @@ import { moveVertex } from '../core/mesh/meshOps';
 import { evaluateProject, allAtDefault } from '../core/engine/evaluate';
 import { upsertKeyform } from '../core/keyforms/keyformOps';
 import { addParameter } from '../core/params/paramOps';
-import { emptyProject, type Project, type Vec2 } from '../core/types';
+import { emptyProject, type Parameter, type Project, type Vec2 } from '../core/types';
 
 export interface DragState {
   meshId: string;
@@ -27,7 +27,7 @@ export interface EditorState {
   drag: DragState | null;
   history: HistoryStack;
   importProject(p: Project): void;
-  addParameterAction(param: { id: string; name: string; min: number; max: number; default: number }): void;
+  addParameterAction(param: Parameter): void;
   setParamValue(id: string, v: number): void;
   selectMesh(id: string | null): void;
   beginDrag(meshId: string, vi: number, origin: Vec2, startWorld: Vec2): void;

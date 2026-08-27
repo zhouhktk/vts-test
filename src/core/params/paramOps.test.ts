@@ -13,13 +13,13 @@ describe('paramOps', () => {
     expect(() => addParameter(p, { id: '', name: 'x', min: 0, max: 1, default: 0 })).toThrow();
   });
 
-  it('updateParameter 保持约束且联动默认值', () => {
+  it('updateParameter 对合并后的值重校验约束', () => {
     let p = emptyProject('t');
     p = addParameter(p, { id: 'A', name: 'a', min: 0, max: 10, default: 5 });
     p = updateParameter(p, 'A', { min: 2 });
     expect(p.parameters[0]!.min).toBe(2);
     expect(p.parameters[0]!.default).toBe(5);
-    expect(() => updateParameter(p, 'A', { min: 9 })).toThrow(); // min>max
+    expect(() => updateParameter(p, 'A', { min: 9 })).toThrow(); // min:9 → default 5 落到新区间 [9,10] 之外
   });
 
   it('removeParameter 级联删除相关 keyforms', () => {

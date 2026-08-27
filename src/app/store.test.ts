@@ -55,6 +55,15 @@ describe('editorStore', () => {
     expect(k[0]!.vertexOffsets[0]).toEqual({ x: 2, y: 0 });
   });
 
+  it('addParameterAction 播种 paramValues 且重复 id 抛错', () => {
+    editorStore.getState().importProject(emptyProject('t'));
+    editorStore.getState().addParameterAction({ id: 'P1', name: 'p1', min: 0, max: 1, default: 1 });
+    const s = editorStore.getState();
+    expect(s.project.parameters.map((x) => x.id)).toEqual(['P1']);
+    expect(s.paramValues['P1']).toBe(1);
+    expect(() => editorStore.getState().addParameterAction({ id: 'P1', name: 'dup', min: 0, max: 1, default: 1 })).toThrow();
+  });
+
   it('keyform 提交对齐当前顶点数（短 offsets 扩展）', () => {
     const p = emptyProject('t');
     p.parameters = [{ id: 'A', name: 'a', min: 0, max: 1, default: 0 }];

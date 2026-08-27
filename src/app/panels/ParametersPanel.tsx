@@ -1,14 +1,23 @@
 import { useState } from 'react';
-import type { Project } from '../../core/types';
+import type { Project, Parameter } from '../../core/types';
 
 export function ParametersPanel(props: {
   project: Project;
   paramValues: Record<string, number>;
   onValueChange: (id: string, v: number) => void;
-  onAddParameter: (param: { id: string; name: string; min: number; max: number; default: number }) => void;
+  onAddParameter: (param: Parameter) => void;
 }) {
   const [form, setForm] = useState({ id: 'ParamAngleX', name: '', min: 0, max: 1, default: 1 });
-  const add = () => props.onAddParameter({ ...form, name: form.name || form.id });
+  const [error, setError] = useState<string | null>(null);
+  const add = () => {
+    setError(null);
+    try {
+      props.onAddParameter({ ...form, name: form.name || form.id });
+      setForm({ id: 'ParamAngleX', name: '', min: 0, max: 1, default: 1 }); // 成功后重置表单
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  };
   return (
     <div style={{ width: 280, padding: 8, overflowY: 'auto', height: '100%', boxSizing: 'border-box' }}>
       <h3 style={{ marginTop: 0 }}>参数</h3>
@@ -40,6 +49,7 @@ export function ParametersPanel(props: {
           <input type="number" value={form.default} onChange={(e) => setForm({ ...form, default: Number(e.target.value) })} />
         </div>
         <button onClick={add}>添加</button>
+        {error && <div style={{ color: '#e57373', fontSize: 12 }}>{error}</div>}
       </div>
     </div>
   );
