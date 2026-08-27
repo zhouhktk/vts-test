@@ -1,0 +1,44 @@
+src/core/export/moc3/doc.ts
+  s_0f9779f95886b5::t_487776dbfb72a1 7-8
+src/core/export/moc3/reader.ts
+  s_0f9779f95886b5::t_4f03fd832c1eb6 259-267
+src/core/export/moc3/writer.test.ts
+  s_0f9779f95886b5::t_3c214e3b937bab 1-191
+src/core/export/moc3/spec.ts
+  s_0f9779f95886b5::t_bd8a068fdda2ca 194
+src/core/export/moc3/writer.ts
+  s_0f9779f95886b5::t_5a5ccae36d71ff 385,388
+  s_0f9779f95886b5::t_4921b6ad51d187 299-300,303
+  s_0f9779f95886b5::t_61c4aecdc9a397 1-298,301-302,304-379,381-384,386-387,389-532,535,537-538
+  s_0f9779f95886b5::t_07d5dcd8cb55fb 533-534,536
+  s_0f9779f95886b5::t_9a552fa78b4653 380
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "8e40259bd14e16c75c9b191d1049d74706c4f7b7",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "operation_id": "6a8ffb8bc607f0ad14c73e75",
+        "edit_kind": "file_edit",
+        "source_scene": "agent",
+        "runtime_client": "trae-tob-git-ai",
+        "tool_type": "builtin",
+        "client_type": "ide",
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "external_session_id": "6a2be4f1fc55750435e8aa23",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a8ffb8bc607f0ad14c73e75:afterEdit:ceadfdbd",
+        "tool_use_id": "6a8ffb8bc607f0ad14c73e75"
+      }
+    }
+  }
+}
