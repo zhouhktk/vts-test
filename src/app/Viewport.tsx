@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Application, Container, Sprite, Texture } from 'pixi.js';
+import { Application, Assets, Container, Sprite, Texture } from 'pixi.js';
 import { Camera } from './camera';
 
 export interface ViewportProps {
@@ -17,12 +17,11 @@ export function Viewport({ imageUrl }: ViewportProps) {
     pendingUrl: string | null; // app.init 未完成时暂存待加载图片
   }>({ app: null, world: null, camera: new Camera(), sprite: null, pendingUrl: null });
 
-  const setSprite = (url: string | null) => {
+  const setSprite = (tex: Texture | null) => {
     const s = stateRef.current;
     if (!s.world) return;
     if (s.sprite) { s.sprite.destroy(); s.sprite = null; }
-    if (url) {
-      const tex = Texture.from(url);
+    if (tex) {
       const sp = new Sprite(tex);
       sp.anchor.set(0.5);
       s.world.addChild(sp);
@@ -44,7 +43,10 @@ export function Viewport({ imageUrl }: ViewportProps) {
       const world = new Container();
       app.stage.addChild(world);
       s.app = app; s.world = world;
-      if (s.pendingUrl !== null) { const url = s.pendingUrl; s.pendingUrl = null; setSprite(url); }
+      if (s.pendingUrl !== null) {
+        const url = s.pendingUrl; s.pendingUrl = null;
+        void Assets.load<Texture>(url).then((tex) => { if (!disposed) setSprite(tex); });
+      }
     });
 
     let panning = false;
@@ -68,8 +70,9 @@ export function Viewport({ imageUrl }: ViewportProps) {
     };
     const onPointerUp = () => { panning = false; };
     const onKey = (e: KeyboardEvent) => {
-      host.dataset.pan = e.code === 'Space' ? '1' : '0';
-      if (e.code === 'Space') e.preventDefault();
+      if (e.code !== 'Space') return;
+      if (e.type === 'keydown') e.preventDefault();
+      host.dataset.pan = e.type === 'keydown' ? '1' : '0';
     };
 
     host.addEventListener('wheel', onWheel, { passive: false });
@@ -95,7 +98,10 @@ export function Viewport({ imageUrl }: ViewportProps) {
   useEffect(() => {
     const s = stateRef.current;
     if (!s.world) { s.pendingUrl = imageUrl; return; } // app.init 未完成：暂存，init 完成后加载
-    setSprite(imageUrl);
+    if (imageUrl === null) { setSprite(null); return; }
+    let cancelled = false;
+    void Assets.load<Texture>(imageUrl).then((tex) => { if (!cancelled) setSprite(tex); });
+    return () => { cancelled = true; };
   }, [imageUrl]);
 
   return <div ref={hostRef} style={{ position: 'absolute', inset: 0, touchAction: 'none' }} />;
