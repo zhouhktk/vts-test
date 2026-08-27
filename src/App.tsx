@@ -1,5 +1,19 @@
-import { APP_NAME, APP_VERSION } from './core/appInfo';
+import { useState } from 'react';
+import { Viewport } from './app/Viewport';
 
 export function App() {
-  return <div style={{ padding: 16 }}>{APP_NAME} {APP_VERSION}（骨架）</div>;
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  return (
+    <div style={{ display: 'flex', height: '100%' }}>
+      <div style={{ width: 240, padding: 8 }}>
+        <input type="file" accept="image/*" onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) setImageUrl(URL.createObjectURL(f));
+        }} />
+      </div>
+      <div style={{ flex: 1, position: 'relative' }}>
+        <Viewport imageUrl={imageUrl} />
+      </div>
+    </div>
+  );
 }
