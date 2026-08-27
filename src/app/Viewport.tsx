@@ -3,6 +3,7 @@ import { Application, Container } from 'pixi.js';
 import { Camera } from './camera';
 import { meshToDisplay, wireframeGraphics } from './renderMeshes';
 import { getTexture } from './textures';
+import { nearestVertex } from '../core/mesh/meshOps';
 import type { ArtMesh, Vec2 } from '../core/types';
 
 export interface MeshRenderSpec {
@@ -11,12 +12,18 @@ export interface MeshRenderSpec {
   opacity: number;
   showWireframe: boolean;
 }
+export interface VertexDragHandlers {
+  begin(meshId: string, vi: number, origin: Vec2, startWorld: Vec2): void;
+  move(world: Vec2): void;
+  end(): void;
+}
 export interface ViewportProps {
   meshes: MeshRenderSpec[];
+  onVertexDrag?: VertexDragHandlers;
 }
 
 /** PixiJS 画布：滚轮缩放（锚点=光标）、空格/中键拖拽平移。 */
-export function Viewport({ meshes }: ViewportProps) {
+export function Viewport({ meshes, onVertexDrag }: ViewportProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<{
     app: Application | null;
@@ -25,6 +32,10 @@ export function Viewport({ meshes }: ViewportProps) {
     centered: boolean;
     pendingMeshes: MeshRenderSpec[] | null; // app.init 未完成时暂存待渲染网格
   }>({ app: null, world: null, camera: new Camera(), centered: false, pendingMeshes: null });
+  const meshesRef = useRef(meshes);
+  meshesRef.current = meshes; // 每次渲染同步，规避事件闭包过期
+  const dragRef = useRef(onVertexDrag);
+  dragRef.current = onVertexDrag;
 
   const renderMeshes = (specs: MeshRenderSpec[]) => {
     const s = stateRef.current;
@@ -64,6 +75,7 @@ export function Viewport({ meshes }: ViewportProps) {
 
     let panning = false;
     let last = { x: 0, y: 0 };
+    let dragActive = false;
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -73,7 +85,19 @@ export function Viewport({ meshes }: ViewportProps) {
     const isPanKey = () => host.dataset.pan === '1'; // 空格按住
     const onPointerDown = (e: PointerEvent) => {
       if (!s.app) return; // app.init 未完成（canvas 尚未创建）
-      if (e.button === 1 || (e.button === 0 && isPanKey())) { panning = true; last = { x: e.clientX, y: e.clientY }; app.canvas.setPointerCapture(e.pointerId); }
+      if (e.button === 1 || (e.button === 0 && isPanKey())) { panning = true; last = { x: e.clientX, y: e.clientY }; app.canvas.setPointerCapture(e.pointerId); return; }
+      if (e.button !== 0 || !dragRef.current) return;
+      const world = s.camera.screenToWorld(e.offsetX, e.offsetY);
+      const hitDist = 10 / s.camera.scale; // 屏幕像素阈值 → world 半径
+      for (let i = meshesRef.current.length - 1; i >= 0; i--) { // 后画在上层，自顶向下
+        const spec = meshesRef.current[i]!;
+        const hit = nearestVertex(spec.mesh, spec.vertices, world, hitDist);
+        if (hit) {
+          dragActive = true;
+          dragRef.current.begin(spec.mesh.id, hit.index, spec.vertices[hit.index]!, world);
+          return;
+        }
+      }
     };
     const onPointerMove = (e: PointerEvent) => {
       if (!panning) return;
@@ -82,6 +106,13 @@ export function Viewport({ meshes }: ViewportProps) {
       if (s.world) s.camera.apply(s.world);
     };
     const onPointerUp = () => { panning = false; };
+    const onDragMove = (e: PointerEvent) => {
+      if (dragActive && dragRef.current) dragRef.current.move(s.camera.screenToWorld(e.offsetX, e.offsetY));
+    };
+    const onDragUp = () => {
+      if (dragActive && dragRef.current) dragRef.current.end();
+      dragActive = false;
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.code !== 'Space') return;
       if (e.type === 'keydown') e.preventDefault();
@@ -93,6 +124,8 @@ export function Viewport({ meshes }: ViewportProps) {
     host.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointermove', onDragMove);
+    window.addEventListener('pointerup', onDragUp);
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKey);
     return () => {
@@ -101,6 +134,8 @@ export function Viewport({ meshes }: ViewportProps) {
       host.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointermove', onDragMove);
+      window.removeEventListener('pointerup', onDragUp);
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup', onKey);
       if (s.app) app.destroy(true, { children: true }); // init 未完成时由 .then 的 disposed 分支销毁

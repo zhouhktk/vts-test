@@ -1,57 +1,76 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Viewport, type MeshRenderSpec } from './app/Viewport';
 import { LayersPanel } from './app/panels/LayersPanel';
+import { editorStore, useEditor } from './app/store';
 import { setLayerTexture } from './app/textures';
-import { importPsd, type PsdNodeInfo } from './core/psd/parse';
+import { importPsd } from './core/psd/parse';
 import { layersToProject, nodeToImportedLayer, type ImportedLayer } from './core/project/build';
-import { emptyProject, type Project } from './core/types';
-
-/** 导入后保留 node（含 canvas）与转换后的 layer 的配对。 */
-interface ImportedPair {
-  node: PsdNodeInfo;
-  layer: ImportedLayer;
-}
 
 export function App() {
-  const [project, setProject] = useState<Project>(emptyProject('未命名'));
-  const [selectedMeshId, setSelectedMeshId] = useState<string | null>(null);
+  const project = useEditor((s) => s.project);
+  const paramValues = useEditor((s) => s.paramValues);
+  const selectedMeshId = useEditor((s) => s.selectedMeshId);
+  const drag = useEditor((s) => s.drag);
 
   const onImportPsd = useCallback(async (file: File) => {
     try {
       const nodes = await importPsd(file);
       const pairs = nodes
-        .map((n): ImportedPair | null => {
-          const layer = nodeToImportedLayer(n);
-          return layer ? { node: n, layer } : null;
-        })
-        .filter((x): x is ImportedPair => x !== null);
+        .map((n) => ({ n, layer: nodeToImportedLayer(n) }))
+        .filter((x): x is { n: (typeof nodes)[number]; layer: ImportedLayer } => x.layer !== null);
       const p = layersToProject(file.name.replace(/\.psd$/i, ''), pairs.map((x) => x.layer));
-      pairs.forEach(({ node }, i) => {
-        setLayerTexture(p.meshes[i]!.id, node.canvas!);
+      pairs.forEach(({ n }, i) => {
+        setLayerTexture(p.meshes[i]!.id, n.canvas!); // 按导入顺序索引配对（图层名可重复）
       });
-      setProject(p);
-      setSelectedMeshId(p.meshes[0]?.id ?? null);
+      editorStore.getState().importProject(p);
     } catch (e) {
       console.error('PSD 导入失败:', e);
     }
   }, []);
 
+  const dragHandlers = {
+    begin: (meshId: string, vi: number, origin: { x: number; y: number }, startWorld: { x: number; y: number }) =>
+      editorStore.getState().beginDrag(meshId, vi, origin, startWorld),
+    move: (world: { x: number; y: number }) => editorStore.getState().updateDrag(world),
+    end: () => editorStore.getState().endDrag(),
+  };
+
   const meshes: MeshRenderSpec[] = project.meshes
     .slice()
     .sort((a, b) => a.renderOrder - b.renderOrder)
-    .map((m) => ({
-      mesh: m,
-      vertices: m.vertices,
-      opacity: m.opacity,
-      showWireframe: m.id === selectedMeshId,
-    }));
+    .map((m) => {
+      let vertices = m.vertices;
+      if (drag?.meshId === m.id) {
+        vertices = vertices.map((v, i) => (i === drag.vi ? {
+          x: drag.origin.x + drag.world.x - drag.startWorld.x,
+          y: drag.origin.y + drag.world.y - drag.startWorld.y,
+        } : v));
+      }
+      return { mesh: m, vertices, opacity: m.opacity, showWireframe: m.id === selectedMeshId };
+    });
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      if (e.code === 'KeyZ' && !e.shiftKey) { e.preventDefault(); editorStore.getState().undo(); }
+      else if (e.code === 'KeyY' || (e.code === 'KeyZ' && e.shiftKey)) { e.preventDefault(); editorStore.getState().redo(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  void paramValues; // T9/T11 参数面板与求值接入时使用，保持订阅
 
   return (
     <div style={{ display: 'flex', height: '100%' }}>
-      <LayersPanel project={project} selectedMeshId={selectedMeshId}
-        onSelect={setSelectedMeshId} onImportPsd={onImportPsd} />
+      <LayersPanel
+        project={project}
+        selectedMeshId={selectedMeshId}
+        onSelect={(id) => editorStore.getState().selectMesh(id)}
+        onImportPsd={onImportPsd}
+      />
       <div style={{ flex: 1, position: 'relative' }}>
-        <Viewport meshes={meshes} />
+        <Viewport meshes={meshes} onVertexDrag={dragHandlers} />
       </div>
     </div>
   );
