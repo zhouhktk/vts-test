@@ -1,26 +1,55 @@
-import { useMemo } from 'react';
+import { useCallback, useState } from 'react';
 import { Viewport, type MeshRenderSpec } from './app/Viewport';
-import type { ArtMesh } from './core/types';
+import { LayersPanel } from './app/panels/LayersPanel';
+import { setLayerTexture } from './app/textures';
+import { importPsd, type PsdNodeInfo } from './core/psd/parse';
+import { layersToProject, nodeToImportedLayer, type ImportedLayer } from './core/project/build';
+import { emptyProject, type Project } from './core/types';
 
-const DEMO_MESH: ArtMesh = {
-  id: 'mesh-demo',
-  name: '演示四边形',
-  textureIndex: 0,
-  vertices: [{ x: -100, y: -100 }, { x: 100, y: -100 }, { x: 100, y: 100 }, { x: -100, y: 100 }],
-  uvs: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }],
-  indices: [0, 1, 2, 0, 2, 3],
-  renderOrder: 0,
-  opacity: 1,
-};
+/** 导入后保留 node（含 canvas）与转换后的 layer 的配对。 */
+interface ImportedPair {
+  node: PsdNodeInfo;
+  layer: ImportedLayer;
+}
 
 export function App() {
-  const meshes = useMemo<MeshRenderSpec[]>(
-    () => [{ mesh: DEMO_MESH, vertices: DEMO_MESH.vertices, opacity: 1, showWireframe: true }],
-    [],
-  );
+  const [project, setProject] = useState<Project>(emptyProject('未命名'));
+  const [selectedMeshId, setSelectedMeshId] = useState<string | null>(null);
+
+  const onImportPsd = useCallback(async (file: File) => {
+    const nodes = await importPsd(file);
+    const pairs = nodes
+      .map((n): ImportedPair | null => {
+        const layer = nodeToImportedLayer(n);
+        return layer ? { node: n, layer } : null;
+      })
+      .filter((x): x is ImportedPair => x !== null);
+    const p = layersToProject(file.name.replace(/\.psd$/i, ''), pairs.map((x) => x.layer));
+    pairs.forEach(({ node, layer }) => {
+      const mesh = p.meshes.find((m) => m.name === layer.name)!;
+      if (node.canvas) setLayerTexture(mesh.id, node.canvas);
+    });
+    setProject(p);
+    setSelectedMeshId(p.meshes[0]?.id ?? null);
+  }, []);
+
+  const meshes: MeshRenderSpec[] = project.meshes
+    .slice()
+    .sort((a, b) => a.renderOrder - b.renderOrder)
+    .map((m) => ({
+      mesh: m,
+      vertices: m.vertices,
+      opacity: m.opacity,
+      showWireframe: m.id === selectedMeshId,
+    }));
+
   return (
-    <div style={{ position: 'absolute', inset: 0 }}>
-      <Viewport meshes={meshes} />
+    <div style={{ display: 'flex', height: '100%' }}>
+      <LayersPanel project={project} selectedMeshId={selectedMeshId}
+        onSelect={setSelectedMeshId} onImportPsd={onImportPsd} />
+      <div style={{ flex: 1, position: 'relative' }}>
+        <Viewport meshes={meshes} />
+      </div>
     </div>
   );
 }
