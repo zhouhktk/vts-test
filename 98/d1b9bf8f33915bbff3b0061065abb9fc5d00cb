@@ -1,0 +1,65 @@
+src/core/export/exporter.ts
+  s_0f9779f95886b5::t_fd55ba3ead098e 1-163
+src/core/export/atlas.ts
+  s_0f9779f95886b5::t_956dc45d01111f 1-24
+scripts/probe-uvdir.ts
+  s_0f9779f95886b5::t_06e7ac6aaae463 1-33
+src/core/export/model3json.ts
+  s_0f9779f95886b5::t_ad676308b7c553 1-16
+src/App.tsx
+  s_0f9779f95886b5::t_2c1415de43329e 27,35-54
+  s_0f9779f95886b5::t_c76faf5dab0c6b 100-106
+  s_0f9779f95886b5::t_d435c53edbee78 1,6,10
+  s_0f9779f95886b5::t_ef8b6a26037e36 55
+scripts/probe-axis.ts
+  s_0f9779f95886b5::t_a7e7039b9d111f 2-3,5-8
+  s_0f9779f95886b5::t_5568420607fd5d 1,4,20-22,74-76,79,83-86,90,92-93,95,97-119,122,125-127,162
+  s_0f9779f95886b5::t_45281599aef5ae 121
+  s_0f9779f95886b5::t_d21661384e823e 9-19,23-73,77-78,80-82,87-89,91,94,96,120,123-124
+  s_0f9779f95886b5::t_3ffc988a089f44 128-161,163-172
+src/app/textures.ts
+  s_0f9779f95886b5::t_f603dc9418b761 6-8,15-24,31
+src/core/export/moc3/writer.ts
+  s_0f9779f95886b5::t_56f45dd430db2a 464-466
+src/core/export/exporter.test.ts
+  s_0f9779f95886b5::t_652f28b3146d52 1-38,42-48,52-74,78-92,94-133,135-166
+  s_0f9779f95886b5::t_08b0bc35333c33 39-41,49-51
+  s_0f9779f95886b5::t_9b8ff64dd51a66 75-77
+  s_0f9779f95886b5::t_dd33d3ea70d3e0 134
+  s_0f9779f95886b5::t_3c67d750790d99 93
+src/core/export/atlas.test.ts
+  s_0f9779f95886b5::t_95215259cdecfe 1-51
+src/core/export/model3json.test.ts
+  s_0f9779f95886b5::t_ce9bea7d7c9b09 1-21
+scripts/probe-winding.ts
+  s_0f9779f95886b5::t_97c52f16f92371 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "98d1b9bf8f33915bbff3b0061065abb9fc5d00cb",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "tool_use_id": "6a900fcdc607f0ad14c740d5",
+        "operation_id": "6a900fcdc607f0ad14c740d5",
+        "runtime_client": "trae-tob-git-ai",
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "source_scene": "agent",
+        "external_session_id": "6a2be4f1fc55750435e8aa23",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a900fcdc607f0ad14c740d5:afterEdit:db1499c5",
+        "tool_type": "builtin",
+        "client_type": "ide",
+        "edit_kind": "file_edit"
+      }
+    }
+  }
+}
