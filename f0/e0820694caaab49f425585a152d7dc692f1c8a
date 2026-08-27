@@ -1,0 +1,52 @@
+src/core/mesh/meshOps.ts
+  s_0f9779f95886b5::t_0461e544e1e356 1-67
+src/core/history.test.ts
+  s_0f9779f95886b5::t_e5ff0a8f8fa9de 1-33
+src/app/Viewport.tsx
+  s_0f9779f95886b5::t_75282687032e56 78,88-100,109-115,127-128,137-138
+  s_0f9779f95886b5::t_2fe57f1e5b8aca 6,15-19,22,26,35-38
+src/core/mesh/meshOps.test.ts
+  s_0f9779f95886b5::t_2c791f9507456e 29-31
+  s_0f9779f95886b5::t_b1c1e7818c24a5 1-28,32-39
+src/app/store.test.ts
+  s_0f9779f95886b5::t_9ddde7bc56d583 1-29
+src/app/store.ts
+  s_0f9779f95886b5::t_18ad618df7d5d2 1-125
+src/core/keyforms/keyformOps.ts
+  s_0f9779f95886b5::t_e0d8728e59a0ae 1-11
+src/App.tsx
+  s_0f9779f95886b5::t_12c25fc0bf7e53 1,4,6,10-13,19-20,22-23,25,31-37,41-62,66-71,73
+src/core/history.ts
+  s_0f9779f95886b5::t_12508e6f639f66 1-33
+src/core/engine/evaluate.ts
+  s_0f9779f95886b5::t_27d3ad7f1cb238 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "f0e0820694caaab49f425585a152d7dc692f1c8a",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "source_scene": "agent",
+        "client_type": "ide",
+        "operation_id": "6a8fc902c607f0ad14c735a3",
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "tool_use_id": "6a8fc902c607f0ad14c735a3",
+        "edit_kind": "file_edit",
+        "external_session_id": "6a2be4f1fc55750435e8aa23",
+        "tool_type": "builtin",
+        "runtime_client": "trae-tob-git-ai",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a8fc902c607f0ad14c735a3:afterEdit:dd78c86a"
+      }
+    }
+  }
+}
