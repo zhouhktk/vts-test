@@ -41,4 +41,10 @@ describe('blendKeyformOffsets', () => {
     expect(r.vertexOffsets).toEqual(a.vertexOffsets);
     expect(r.opacity).toBe(1);
   });
+  it('hi 缺失 offsets 的顶点按 0 偏移插值', () => {
+    const lo = { vertexOffsets: [{ x: 10, y: 10 }], opacity: 1 };
+    const hi = { vertexOffsets: [], opacity: 1 };
+    const r = blendKeyformOffsets(lo, hi, 0.5);
+    expect(r.vertexOffsets[0]).toEqual({ x: 5, y: 5 }); // lerp(10, 0)
+  });
 });

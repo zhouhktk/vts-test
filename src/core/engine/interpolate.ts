@@ -33,7 +33,7 @@ export function blendKeyformOffsets(
   if (!hi || t <= 0) return { vertexOffsets: lo.vertexOffsets.map((o) => ({ ...o })), opacity: lo.opacity };
   const lerp = (a: number, b: number) => a + (b - a) * t;
   return {
-    vertexOffsets: lo.vertexOffsets.map((o, i) => ({ x: lerp(o.x, hi.vertexOffsets[i]?.x ?? o.x), y: lerp(o.y, hi.vertexOffsets[i]?.y ?? o.y) })),
+    vertexOffsets: lo.vertexOffsets.map((o, i) => ({ x: lerp(o.x, hi.vertexOffsets[i]?.x ?? 0), y: lerp(o.y, hi.vertexOffsets[i]?.y ?? 0) })),
     opacity: lerp(lo.opacity, hi.opacity),
   };
 }

@@ -114,6 +114,10 @@ function commitAsKeyform(
     throw new Error('M2 约束：同时只允许一个非默认参数（多参数组合属 M4+）');
   }
   const param = driven[0]!;
+  const otherDriver = project.keyforms.find((k) => k.meshId === meshId && k.parameterId !== param.id);
+  if (otherDriver) {
+    throw new Error(`M2 约束：网格已被参数 ${otherDriver.parameterId} 驱动，不能再用参数 ${param.id} 录制关键形`);
+  }
   const mesh = project.meshes.find((m) => m.id === meshId)!;
   const existing = project.keyforms.find(
     (k) => k.meshId === meshId && k.parameterId === param.id && k.value === paramValues[param.id]!,

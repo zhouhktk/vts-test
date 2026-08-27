@@ -84,4 +84,20 @@ describe('editorStore', () => {
     expect(k[0]!.vertexOffsets[3]).toEqual({ x: 5, y: 0 }); // finalPos(5,10) - vertex(0,10)
     expect(k[0]!.vertexOffsets[1]).toEqual({ x: 1, y: 0 }); // 既有 offset 保留
   });
+
+  it('网格已被其它参数驱动时拒绝录制第二参数（M2 提交端约束）', () => {
+    const p = emptyProject('t');
+    p.parameters = [
+      { id: 'P', name: 'p', min: 0, max: 1, default: 0 },
+      { id: 'Q', name: 'q', min: 0, max: 1, default: 0 },
+    ];
+    p.meshes = [{ id: 'm1', name: 'm', textureIndex: 0, vertices: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }, { x: 0, y: 10 }], uvs: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }], indices: [0, 1, 2, 0, 2, 3], renderOrder: 0, opacity: 1 }];
+    p.keyforms = [{ meshId: 'm1', parameterId: 'P', value: 1, vertexOffsets: [{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }], opacity: 1 }];
+    editorStore.getState().importProject(p);
+    editorStore.getState().setParamValue('Q', 1); // Q 非默认（P 保持默认）
+    editorStore.getState().beginDrag('m1', 0, { x: 0, y: 0 }, { x: 0, y: 0 });
+    editorStore.getState().updateDrag({ x: 3, y: 0 });
+    expect(() => editorStore.getState().endDrag()).toThrow(/M2/);
+    expect(editorStore.getState().drag).toBeNull(); // 抛错路径已清拖拽态
+  });
 });
