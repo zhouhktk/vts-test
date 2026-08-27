@@ -1,31 +1,44 @@
 import { useEffect, useRef } from 'react';
-import { Application, Assets, Container, Sprite, Texture } from 'pixi.js';
+import { Application, Container } from 'pixi.js';
 import { Camera } from './camera';
+import { meshToDisplay, wireframeGraphics } from './renderMeshes';
+import { getTexture } from './textures';
+import type { ArtMesh, Vec2 } from '../core/types';
 
+export interface MeshRenderSpec {
+  mesh: ArtMesh;
+  vertices: Vec2[];          // 显示用顶点（当前 = mesh.vertices）
+  opacity: number;
+  showWireframe: boolean;
+}
 export interface ViewportProps {
-  imageUrl: string | null;
+  meshes: MeshRenderSpec[];
 }
 
 /** PixiJS 画布：滚轮缩放（锚点=光标）、空格/中键拖拽平移。 */
-export function Viewport({ imageUrl }: ViewportProps) {
+export function Viewport({ meshes }: ViewportProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<{
     app: Application | null;
     world: Container | null;
     camera: Camera;
-    sprite: Sprite | null;
-    pendingUrl: string | null; // app.init 未完成时暂存待加载图片
-  }>({ app: null, world: null, camera: new Camera(), sprite: null, pendingUrl: null });
+    centered: boolean;
+    pendingMeshes: MeshRenderSpec[] | null; // app.init 未完成时暂存待渲染网格
+  }>({ app: null, world: null, camera: new Camera(), centered: false, pendingMeshes: null });
 
-  const setSprite = (tex: Texture | null) => {
+  const renderMeshes = (specs: MeshRenderSpec[]) => {
     const s = stateRef.current;
     if (!s.world) return;
-    if (s.sprite) { s.sprite.destroy(); s.sprite = null; }
-    if (tex) {
-      const sp = new Sprite(tex);
-      sp.anchor.set(0.5);
-      s.world.addChild(sp);
-      s.sprite = sp;
+    for (const child of [...s.world.children]) child.destroy();
+    for (const spec of specs) {
+      const tex = getTexture(spec.mesh.id);
+      s.world.addChild(meshToDisplay(spec.mesh, tex, spec.vertices, spec.opacity));
+      if (spec.showWireframe) {
+        s.world.addChild(wireframeGraphics(spec.vertices, spec.mesh.indices));
+      }
+    }
+    if (!s.centered && specs.length > 0) { // 首次出现内容：相机居中，此后保持用户视角
+      s.centered = true;
       s.camera.x = (hostRef.current!.clientWidth ?? 800) / 2;
       s.camera.y = (hostRef.current!.clientHeight ?? 600) / 2;
       s.camera.apply(s.world);
@@ -43,9 +56,9 @@ export function Viewport({ imageUrl }: ViewportProps) {
       const world = new Container();
       app.stage.addChild(world);
       s.app = app; s.world = world;
-      if (s.pendingUrl !== null) {
-        const url = s.pendingUrl; s.pendingUrl = null;
-        void Assets.load<Texture>(url).then((tex) => { if (!disposed) setSprite(tex); });
+      if (s.pendingMeshes) {
+        const m = s.pendingMeshes; s.pendingMeshes = null;
+        renderMeshes(m);
       }
     });
 
@@ -91,18 +104,15 @@ export function Viewport({ imageUrl }: ViewportProps) {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup', onKey);
       if (s.app) app.destroy(true, { children: true }); // init 未完成时由 .then 的 disposed 分支销毁
-      s.app = null; s.world = null; s.sprite = null;
+      s.app = null; s.world = null; s.pendingMeshes = null;
     };
   }, []);
 
   useEffect(() => {
     const s = stateRef.current;
-    if (!s.world) { s.pendingUrl = imageUrl; return; } // app.init 未完成：暂存，init 完成后加载
-    if (imageUrl === null) { setSprite(null); return; }
-    let cancelled = false;
-    void Assets.load<Texture>(imageUrl).then((tex) => { if (!cancelled) setSprite(tex); });
-    return () => { cancelled = true; };
-  }, [imageUrl]);
+    if (!s.world) { s.pendingMeshes = meshes; return; } // app.init 未完成：暂存
+    renderMeshes(meshes);
+  }, [meshes]);
 
   return <div ref={hostRef} style={{ position: 'absolute', inset: 0, touchAction: 'none' }} />;
 }
