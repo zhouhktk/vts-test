@@ -1,0 +1,43 @@
+package.json
+  s_0f9779f95886b5::t_029c2608b3b618 10
+scripts/gen-whale-girl-psd.ts
+  s_0f9779f95886b5::t_85827465e31780 12
+  s_0f9779f95886b5::t_7d0996b2d7c5b6 255-260
+  s_0f9779f95886b5::t_904500d7e7938f 1-10,14-125,127,134-254,261,263-264,305-321,328-329,331-346
+  s_0f9779f95886b5::t_85cedc9c0128eb 126,128-133
+  s_0f9779f95886b5::t_ae7bf83be80e97 330
+  s_0f9779f95886b5::t_fc64e494399d90 265-304
+  s_0f9779f95886b5::t_d9a1d72d826e3e 11
+  s_0f9779f95886b5::t_8135ecbdda8c6a 322-327
+  s_0f9779f95886b5::t_43b4f21ebeda7d 13
+  s_0f9779f95886b5::t_da65f3e3b8856b 262
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "829c0edbf9ff2463f61f67eabaddce96248cc25f",
+  "prompts": {},
+  "sessions": {
+    "s_0f9779f95886b5": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2be4f1fc55750435e8aa23",
+        "model": "glm-5.3"
+      },
+      "human_author": "FENG17.ZHOU <feng17.zhou@tcl.com>",
+      "custom_attributes": {
+        "session_id": "6a2be4f1fc55750435e8aa23",
+        "dedupe_key": "6a2be4f1fc55750435e8aa23:6a901c52c607f0ad14c741d1:afterEdit:b2473efa",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "runtime_client": "trae-tob-git-ai",
+        "edit_kind": "file_edit",
+        "tool_type": "builtin",
+        "client_type": "ide",
+        "source_scene": "agent",
+        "operation_id": "6a901c52c607f0ad14c741d1",
+        "tool_use_id": "6a901c52c607f0ad14c741d1",
+        "external_session_id": "6a2be4f1fc55750435e8aa23"
+      }
+    }
+  }
+}
