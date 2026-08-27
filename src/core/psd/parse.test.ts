@@ -14,4 +14,12 @@ describe('flattenPsdTree', () => {
     const tree = [node('a'), node('b', { hidden: true }), node('c')];
     expect(flattenPsdTree(tree).map((n) => n.name)).toEqual(['a', 'c']);
   });
+  it('hidden 组连带其子节点整体跳过', () => {
+    const tree = [node('a'), node('g', { hidden: true, children: [node('x'), node('y')] }), node('b')];
+    expect(flattenPsdTree(tree).map((n) => n.name)).toEqual(['a', 'b']);
+  });
+  it('空组（children: []）不入输出', () => {
+    const tree = [node('a'), node('空组', { children: [] }), node('b')];
+    expect(flattenPsdTree(tree).map((n) => n.name)).toEqual(['a', 'b']);
+  });
 });

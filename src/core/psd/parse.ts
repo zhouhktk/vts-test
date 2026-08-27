@@ -36,7 +36,7 @@ export function flattenPsdTree(nodes: PsdNodeInfo[]): PsdNodeInfo[] {
   const walk = (list: PsdNodeInfo[]): void => {
     for (const n of list) {
       if (n.hidden) continue;
-      if (n.children?.length) walk(n.children);
+      if (n.children) walk(n.children);
       else out.push(n);
     }
   };
