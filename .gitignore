@@ -1,4 +1,5 @@
 node_modules/
 dist/
 test/fixtures/*.moc3
+test/fixtures/*.model3.json
 test/fixtures/*.zip
